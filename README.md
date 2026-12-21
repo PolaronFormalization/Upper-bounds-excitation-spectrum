@@ -51,7 +51,7 @@ The paper numbers levels starting at zero. Here the index $n$ is the
 dimension of the trial space, so level $n$ corresponds to index $n-1$
 in the paper. The constants may depend on $n$ and $\varepsilon$.
 
-The present formalization covers the parabolic upper bounds for momenta $\lVert P\rVert\leq\sqrt{2M_{\mathrm{LP}}}\,\alpha$. It does not cover the 
+The present formalization covers the parabolic upper bounds for momenta $\lVert P\rVert\leq\sqrt{2M_{\mathrm{LP}}}\,\alpha$. It does not cover
 
 - The extension to all momenta
 - The threshold of the essential-spectrum
