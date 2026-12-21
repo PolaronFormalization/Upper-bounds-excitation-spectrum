@@ -1,7 +1,10 @@
-# Upper bounds for the excitation spectrum of the strongly coupled polaron
+# Lean 4 upper bounds on the excitation spectrum of the strongly coupled polaron
 
-The public statements are in [ExcitationUpperBound/Main.lean](ExcitationUpperBound/Main.lean).
-They concern the min–max levels of the Fröhlich Hamiltonian at fixed total momentum.
+[![Lean verification](https://github.com/PolaronFormalization/Upper-bounds-excitation-spectrum/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/PolaronFormalization/Upper-bounds-excitation-spectrum/actions/workflows/verify.yml)
+
+This Lean 4 and Mathlib project proves upper bounds on the min–max levels of
+the Fröhlich Hamiltonian at fixed total momentum. Both public theorems are in
+[ExcitationUpperBound/Main.lean](ExcitationUpperBound/Main.lean).
 The argument follows the parabolic estimate in Theorem 2.4, equation (2.27), of
 David Mitrouskas and Robert Seiringer,
 [Ubiquity of bound states for the strongly coupled polaron](https://arxiv.org/abs/2211.03606).
@@ -47,6 +50,23 @@ the momentum restriction of the supplied variational proof. The extension
 outside the ball, the essential-spectrum threshold, and the count of discrete
 eigenvalues in Theorem 1.2 are separate results.
 
+## Main theorem in Lean
+
+```lean
+open StrongCoupling.Hamiltonian StrongCoupling.MinMax
+
+theorem excitation_upper_bound :
+    ∀ n : ℕ, 1 ≤ n → ∀ ε : ℝ, 0 < ε →
+      ∃ C A : ℝ, 0 < C ∧ 1 ≤ A ∧ ∀ (α : ℝ) (hα : 0 < α), A ≤ α →
+        ∀ P : Fock.Momentum, ‖P‖ ≤ Real.sqrt (2 * StrongCoupling.Pekar.landauPekarMass) * α →
+          fiberLevel α hα P n ≤
+            StrongCoupling.Pekar.massEnergy 1 + α ^ (-2 : ℝ) *
+              (StrongCoupling.Pekar.bogoliubovCorrection +
+                StrongCoupling.Bogoliubov.occupationLevel (n - 1)) +
+              ‖P‖ ^ 2 / (2 * α ^ 4 * StrongCoupling.Pekar.landauPekarMass) +
+              C * α ^ ((-5 / 2 : ℝ) + ε)
+```
+
 ## The Hessian is 1 − K
 
 $K$ denotes the compact field response, defined by the Gram form of the
@@ -75,6 +95,12 @@ estimates retain all three zero modes.
 | Ordered excitations | `StrongCoupling.Bogoliubov.occupationLevel (n - 1)` | [occupationLevel_eq](ExcitationUpperBound/Bogoliubov/OccupationLevels.lean) |
 | Landau–Pekar mass | $M=2\,\text{fieldTranslationGramConstant}=\tfrac23\lVert\nabla\varphi\rVert_2^2$ | [landauPekarMass_eq](ExcitationUpperBound/EffectiveMass.lean) |
 | Variational level | `StrongCoupling.Hamiltonian.fiberLevel α hα P n` | [minmaxValue_eq_fiberLevel](ExcitationUpperBound/Fiber/Comparison.lean) |
+
+## Mathematical guides
+
+- [Classical Pekar theory](docs/CLASSICAL.md) covers the centered minimizer, the response operator and the Hessian.
+- [Bogoliubov theory](docs/BOGOLIUBOV.md) explains the quadratic Hamiltonian, the translation modes and the ordered excitation energies.
+- [Spatial coordinates](docs/SPATIAL.md) connects the momentum fiber to the corrected upper-bound trial space.
 
 ## Following the proof
 
@@ -110,8 +136,14 @@ and [the source notes](docs/Sources.md) for the exact revisions.
 
 ## Building and checking
 
-See the [verification results](docs/Verification.md) for the checked statements,
-axiom audit and dependency setup used for this archive.
+The [verification workflow](.github/workflows/verify.yml) runs on pushes to
+`main`, pull requests and manual runs. Each run checks the imports before
+installing Lean, then builds all four libraries and audits the proofs. Download
+`lean-verification` from the run summary to inspect the logs and JSON reports.
+
+The [initial verification results](docs/Verification.md) record the local
+build of the original upper-bound release. The badge above tracks the
+current `main` branch.
 
 Use Lean and Lake through elan, Git, and Python 3.11 or newer. Run the
 following commands from the directory containing `lakefile.toml`.

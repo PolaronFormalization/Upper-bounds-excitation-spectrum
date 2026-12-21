@@ -16,7 +16,9 @@ proof and is omitted.
 The three shared Lean source trees and their root files are unchanged from
 the cited lower-bound revision. The shared code carries the upstream
 [Apache 2.0 license](../LICENSE). The verification scripts are adapted
-to the four libraries and the two public upper-bound theorems.
+to the four libraries and the two public upper-bound theorems. The
+[GitHub Actions workflow](../.github/workflows/verify.yml) and the three
+mathematical guides are adapted from the same lower-bound revision.
 
 ## Original upper-bound proof
 
