@@ -1,0 +1,36 @@
+ExcitationUpperBound.excitation_upper_bound : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ C A,
+          0 < C ∧
+            1 ≤ A ∧
+              ∀ (α : ℝ) (hα : 0 < α),
+                A ≤ α →
+                  ∀ (P : Fock.Momentum),
+                    ‖P‖ ≤ √(2 * StrongCoupling.Pekar.landauPekarMass) * α →
+                      StrongCoupling.Hamiltonian.fiberLevel α hα P n ≤
+                        StrongCoupling.Pekar.massEnergy 1 +
+                              α ^ (-2) *
+                                (StrongCoupling.Pekar.bogoliubovCorrection +
+                                  StrongCoupling.Bogoliubov.occupationLevel (n - 1)) +
+                            ‖P‖ ^ 2 / (2 * α ^ 4 * StrongCoupling.Pekar.landauPekarMass) +
+                          C * α ^ (-5 / 2 + ε)
+ExcitationUpperBound.excitation_upper_bound_zero : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ C A,
+          0 < C ∧
+            1 ≤ A ∧
+              ∀ (α : ℝ) (hα : 0 < α),
+                A ≤ α →
+                  StrongCoupling.Hamiltonian.fiberLevel α hα 0 n ≤
+                    StrongCoupling.Pekar.massEnergy 1 +
+                        α ^ (-2) *
+                          (StrongCoupling.Pekar.bogoliubovCorrection +
+                            StrongCoupling.Bogoliubov.occupationLevel (n - 1)) +
+                      C * α ^ (-5 / 2 + ε)
+'ExcitationUpperBound.excitation_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExcitationUpperBound.excitation_upper_bound_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAIN_THEOREM_AUDIT_PASSED

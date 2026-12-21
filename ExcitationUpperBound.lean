@@ -1,0 +1,32 @@
+import ExcitationUpperBound.Main
+import ExcitationUpperBound.Foundations
+import ExcitationUpperBound.Variational.SpatialUpperBound
+import ExcitationUpperBound.Analysis.Spectral.CompactSpectralKernel
+import ExcitationUpperBound.Analysis.Gaussian.CutoffOverlapMoments
+import ExcitationUpperBound.Analysis.Gaussian.GaussianMoments
+import ExcitationUpperBound.Analysis.Translation.MomentumDisplacement
+import ExcitationUpperBound.Pekar.Electron.ReducedInverseSquareRoot
+import ExcitationUpperBound.Pekar.Hessian.ResponseFactor
+import ExcitationUpperBound.Pekar.Hessian.ResponseHessianIdentification
+import ExcitationUpperBound.Analysis.Spectral.PositiveOperatorSquareRoot
+import ExcitationUpperBound.Fiber.HamiltonianForm
+import ExcitationUpperBound.Fiber.Identity
+import ExcitationUpperBound.Fock.Weyl.WeylNumberPairing
+import ExcitationUpperBound.Trial.Momentum.MomentumDressingAlgebra
+import ExcitationUpperBound.Trial.CoherentMomentum
+import ExcitationUpperBound.Trial.FieldDerivativeSobolev
+import ExcitationUpperBound.Trial.Gaussian.GaussianNormalization
+import ExcitationUpperBound.Trial.Momentum.MomentumDressing
+import ExcitationUpperBound.Trial.Translation.RelativePhase
+import ExcitationUpperBound.Trial.Translation.TranslationVacuumEnergyIntegral
+import ExcitationUpperBound.Trial.Translation.RelativeWeylTranslation
+import ExcitationUpperBound.Trial.SobolevDerivativePairings
+import ExcitationUpperBound.Trial.SqueezedPekarGaussianLocalization
+import ExcitationUpperBound.Variational.FiberMinMaxBounds
+import ExcitationUpperBound.Variational.MinMaxTrialBounds
+import ExcitationUpperBound.Variational.ParabolicParameters
+import ExcitationUpperBound.Variational.RayleighQuotientBounds
+import ExcitationUpperBound.Variational.TrialNormBounds
+
+/-! Physical foundations and the parabolic upper bound for the original
+singular Fröhlich fiber min–max values. -/
