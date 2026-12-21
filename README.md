@@ -4,13 +4,11 @@
 
 A Lean 4 / Mathlib formalization of two-term upper bounds on the min–max values of
 the Fröhlich fiber Hamiltonian at fixed total momentum in the strong-coupling
-limit. The proof follows the parabolic estimate in Theorem 2.4, equation (2.27), of
+limit. The proof follows the parabolic estimate in Theorem 2.4 of
 
 > D. Mitrouskas and R. Seiringer, *Ubiquity of bound states for the strongly coupled polaron*, [arXiv:2211.03606](https://arxiv.org/abs/2211.03606).
 
-The formalization uses the same Hamiltonian, Pekar functional and quadratic
-excitation energies as the [companion lower-bound project](https://github.com/PolaronFormalization/Lower-bounds-excitation-spectrum).
-The shared theory includes results from
+The formalization also includes results from the following papers, as establihsed previously in the companion [lower-bound project](https://github.com/PolaronFormalization/Lower-bounds-excitation-spectrum).
 
 > E. H. Lieb, *Existence and Uniqueness of the Minimizing Solution of Choquard's Nonlinear Equation*, Stud. Appl. Math. **57** (1977), 93–105, [doi:10.1002/sapm197757293](https://doi.org/10.1002/sapm197757293).
 
@@ -28,6 +26,8 @@ $$
 The Hamiltonian is defined as a self-adjoint operator through its
 quadratic form.
 
+We prove the following theorem.
+
 For every $n\geq 1$ and $\varepsilon>0$ there exist constants $C>0$ and
 $\alpha_0\geq1$ such that, for all $\alpha\geq\alpha_0$ and all
 $P\in\mathbb R^3$ with $\lVert P\rVert\leq\sqrt{2M_{\mathrm{LP}}}\,\alpha$,
@@ -40,17 +40,22 @@ $$
 
 Here $\mu_n$ denotes the $n$th min–max value, $e^{\mathrm{Pek}}$ is the classical Pekar energy, $c_{\mathrm{Bog}}$ is the Bogoliubov quantum correction to the ground-state energy, and $\Lambda_n$ are the internal quadratic excitation energies below one, ordered increasingly and counted with multiplicity, starting from $\Lambda_1=0$.
 
-The Landau–Pekar mass is $M_{\mathrm{LP}}=\tfrac23\lVert\nabla\phi\rVert_2^2$,
+The Landau–Pekar mass is 
+
+$$M_{\mathrm{LP}}=\tfrac23\lVert\nabla\phi\rVert_2^2,$$
+
 where $\phi$ is the minimizing Pekar field. At $P=0$ the momentum term
-vanishes, giving the upper bound in the same notation as the lower bound.
+vanishes, giving the upper bound in the same notation as in [lower-bound project](https://github.com/PolaronFormalization/Lower-bounds-excitation-spectrum)
 
 The paper numbers levels starting at zero. Here the index $n$ is the
 dimension of the trial space, so level $n$ corresponds to index $n-1$
 in the paper. The constants may depend on $n$ and $\varepsilon$.
 
-The present formalization covers the momentum ball above. The extension
-of (2.27) to all momenta, the essential-spectrum threshold and the
-eigenvalue count in Theorem 1.2 lie outside its scope.
+The present formalization covers the parabolic upper bounds for momenta $\lVert P\rVert\leq\sqrt{2M_{\mathrm{LP}}}\,\alpha$. It does not cover the 
+
+- The extension to all momenta
+- The threshold of the essential-spectrum
+- The eigenvalue count in Theorem 1.2.
 
 ## Selected formalized results
 
